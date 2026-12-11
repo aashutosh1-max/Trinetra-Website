@@ -100,7 +100,8 @@ function selectProduct(name) {
 
 /* EMAILJS INIT — runs once when DOM is ready, works for both pages */
 document.addEventListener('DOMContentLoaded', function () {
-  emailjs.init('cfVhhCDmmGnSUcV-F');
+  // If the email library is blocked or fails to load, the forms still validate and show the phone number
+  if (window.emailjs) emailjs.init('cfVhhCDmmGnSUcV-F');
 
   /* ORDER FORM — PLASTIC PIECES */
   (function () {
@@ -149,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
-      if (selectedVariants.length === 0) {
+      if (!document.querySelector('#variantPicker .sp-check:checked')) {
         document.getElementById('variantPickerError').style.display = 'block';
         return;
       }
@@ -161,6 +162,11 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       if (missingQty) {
         showMsg(msgEl, 'error', '⚠ Please enter quantity for all selected variants.');
+        return;
+      }
+
+      if (!window.emailjs) {
+        showMsg(msgEl, 'error', '❌ Could not send. Please call us at +977 9857039041');
         return;
       }
 
@@ -245,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
-      if (selectedStyles.length === 0) {
+      if (!document.querySelector('#stylePicker .sp-check:checked')) {
         document.getElementById('stylePickerError').style.display = 'block';
         return;
       }
@@ -258,6 +264,11 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       if (missingQty) {
         showMsg(msgEl, 'error', '⚠ Please enter quantity for all selected styles.');
+        return;
+      }
+
+      if (!window.emailjs) {
+        showMsg(msgEl, 'error', '❌ Could not send. Please call us at +977 9857039041');
         return;
       }
 
