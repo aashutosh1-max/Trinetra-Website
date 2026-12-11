@@ -20,7 +20,7 @@
       document.body.style.overflow = '';
       initRevealObserver();
       initCounters();
-    }, 3200);
+    }, 1200);
   })();
    
    /* ══════════════════════════════════════════════
@@ -324,6 +324,7 @@
    
      playBtn.addEventListener('click', () => {
   video.style.display = 'block';
+  video.play().catch(() => {});
   playGate.style.opacity = '0';
   playGate.style.pointerEvents = 'none';
   setTimeout(() => { playGate.style.display = 'none'; }, 400);
@@ -436,7 +437,7 @@
    ---
    Sent via Trinetra Plastic Udhyog Website`;
    
-       const mailtoLink = `mailto:info.trinetraplastic@gmail.com`
+       const mailtoLink = `mailto:trinetraplasticudhyog@gmail.com`
          + `?subject=${encodeURIComponent('Order Request - ' + business)}`
          + `&body=${encodeURIComponent(body)}`;
    
@@ -483,14 +484,14 @@
    ---
    Sent via Trinetra Plastic Udhyog Website`;
    
-       const mailtoLink = `mailto:info.trinetraplastic@gmail.com`
+       const mailtoLink = `mailto:trinetraplasticudhyog@gmail.com`
          + `?subject=${encodeURIComponent('Contact Message from ' + name)}`
          + `&body=${encodeURIComponent(body)}`;
    
        window.location.href = mailtoLink;
    
        setTimeout(() => {
-         showMsg(msgEl, 'success', '✅ Your email client has opened! Please send the message. We\'ll get back to you soon.');
+         showMsg(msgEl, 'success', '✅ Please send the message from your mail app. If it did not open, call 9857039041.');
          form.reset();
        }, 800);
      });
